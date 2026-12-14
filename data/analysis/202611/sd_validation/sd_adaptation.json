@@ -1,0 +1,26 @@
+{
+  "outcome": "sd",
+  "units": "inches of snow depth",
+  "aggregation": "calendar-month mean",
+  "untreated_history": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "campaign": 2026,
+  "month": 11,
+  "features_and_sampler_unchanged": true,
+  "prediction_lower_bound": 0.0,
+  "bound_applies_to": "campaign and every held-out historical prediction before aggregation",
+  "uncertainty": "departure +/- 1.96 * sample SD of held-out-year monthly mean errors",
+  "source": "supplied cold SWE models adapted to observed target/control snow depth"
+}

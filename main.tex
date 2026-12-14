@@ -161,7 +161,7 @@ on November 2026.
   historical variability; La Sal Lower had less snow than its control. Gold Basin's
   monthly mean SWE and SD differences were above its short historical range.
   These contrasts alone do not establish a treatment effect.
-  \item Ridge and BSTS estimates show a positive SWE departure at La Sal Upper, but their
+  \item Ridge and BSTS estimates show positive SWE and SD departures at La Sal Upper, but their
   uncertainty intervals include zero. The analog-year snow comparison has the same sign.
   The evidence does not establish enhancement in precipitation, SWE, or SD for November.
 \end{enumerate}
@@ -308,9 +308,11 @@ The following observations are made for November 2026.
   uncertainty interval includes zero. The original precipitation convention uses changes
   assigned to the observation date, so its boundary days differ from the full-calendar-month
   plots. These are single-month adaptations of the supplied models, not separately validated
-  November models. The supplied scripts do not model SD; its evaluation uses the paired
-  observations and analog-year comparison. SWE estimates and uncertainty intervals are
-  reported in Table~\ref{tab:snow_models}.
+  November models. An SD adaptation uses measured target and control snow depth, with
+  nonnegative depth predictions and uncertainty recalculated from historical SD errors.
+  Both SD models give positive departures at Upper and negative departures at Lower;
+  all SD intervals also include zero. SWE and SD estimates and uncertainty intervals
+  are reported in Table~\ref{tab:snow_models}.
   \item \textbf{Regional context.} Columbine Pass, Lone Cone, and East Willow Creek were all
   wetter than their historical November means. Arches NP HQS also had an above-average
   November using complete historical months. Blanding had no November observations and is
@@ -326,43 +328,53 @@ The following observations are made for November 2026.
 \subsection{SWE and Snow-Depth Model Estimates}
 \label{sec:snow_model_estimates}
 
-Table~\ref{tab:snow_models} reports the November 2026 SWE departures from the Ridge and BSTS
-models. A departure is observed minus predicted monthly mean SWE, in inches; positive
-values indicate more snow water equivalent than expected from the model. La Sal Upper is
-paired with Buckboard Flat, and La Sal Lower with Camp Jackson.
+Table~\ref{tab:snow_models} reports November 2026 SWE and snow-depth (SD) departures from
+Ridge and BSTS. Each departure is the observed minus predicted monthly mean, in inches;
+positive values indicate more snow water equivalent or greater depth than expected from the
+model. La Sal Upper is paired with Buckboard Flat, and La Sal Lower with Camp Jackson.
 
 \begin{table}[h!]
   \centering
   \small
-  \renewcommand{\arraystretch}{1.3}
-  \begin{tabular}{llrrl}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{llcc}
   \toprule
-  \textbf{Model} & \textbf{Target} & \makecell{\textbf{SWE departure}\\\textbf{(in)}} &
-  \makecell{\textbf{SWE 95\% interval}\\\textbf{(in)}} & \makecell{\textbf{SD departure}\\\textbf{and 95\% interval}} \\
+  \textbf{Model} & \textbf{Target} &
+  \makecell{\textbf{SWE departure}\\\textbf{(95\% interval), in}} &
+  \makecell{\textbf{SD departure}\\\textbf{(95\% interval), in}} \\
   \midrule
-  Ridge & La Sal Upper & $+0.63$ & $-1.14$ to $+2.41$ & Not estimated \\
-  Ridge & La Sal Lower & $-0.14$ & $-0.83$ to $+0.54$ & Not estimated \\
-  BSTS & La Sal Upper & $+0.66$ & $-1.13$ to $+2.44$ & Not estimated \\
-  BSTS & La Sal Lower & $-0.44$ & $-1.32$ to $+0.44$ & Not estimated \\
+  Ridge & La Sal Upper & \makecell{$+0.63$\\($-1.14$ to $+2.41$)} & \makecell{$+3.06$\\($-3.75$ to $+9.87$)} \\
+  Ridge & La Sal Lower & \makecell{$-0.14$\\($-0.83$ to $+0.54$)} & \makecell{$-0.19$\\($-3.45$ to $+3.07$)} \\
+  BSTS & La Sal Upper & \makecell{$+0.66$\\($-1.13$ to $+2.44$)} & \makecell{$+3.47$\\($-3.53$ to $+10.47$)} \\
+  BSTS & La Sal Lower & \makecell{$-0.44$\\($-1.32$ to $+0.44$)} & \makecell{$-0.03$\\($-4.20$ to $+4.15$)} \\
   \bottomrule
   \end{tabular}
-  \caption{November 2026 Ridge and BSTS snow estimates. SWE is the monthly mean of daily
-  start-of-day observations. The supplied model scripts do not estimate snow depth (SD),
-  so neither an SD departure nor an SD uncertainty interval is available. ``Not estimated''
-  does not mean zero.}
+  \caption{November 2026 Ridge and BSTS snow estimates. SWE and SD are monthly means of
+  daily start-of-day observations. Parentheses show 95\% uncertainty intervals calculated
+  separately for each model, site, and snow measure. SD results use an adaptation of the
+  supplied SWE models; they are not a conversion of SWE into depth.}
   \label{tab:snow_models}
 \end{table}
 
-The 95\% uncertainty intervals are the estimated departure $\pm 1.96$ times the sample
-standard deviation of leave-one-year-out prediction errors for twelve untreated Novembers
-(2013--2024). They are historical-error-based uncertainty intervals, including for BSTS,
-and are not Bayesian posterior credible intervals. November 2025 is excluded because
-WETA was operating during that month; November 2026 is excluded from model fitting.
+For SD, both target and control SWE inputs were replaced by measured snow depth in inches.
+Ridge retains the original control precipitation and temperature features and fits the
+target-minus-control depth difference. BSTS retains the original season-reset sampler,
+control regression, and prior settings, including its automatic variance-prior scaling.
+Predicted SD is bounded below by zero before computing departures, consistently for the
+report month and every held-out historical year. The SWE fits are unchanged.
 
-All four SWE intervals include zero. The positive estimates at La Sal Upper therefore do
-not establish enhancement, and the negative estimates at La Sal Lower do not establish
-suppression. Snow depth is evaluated separately in Figure~\ref{fig:sd_month_clim} and the
-analog-year discussion in Section~\ref{sec:evaluation}.
+The 95\% uncertainty intervals are the estimated departure $\pm 1.96$ times the sample
+standard deviation of leave-one-year-out monthly mean prediction errors for twelve untreated
+Novembers (2013--2024). SD intervals use SD prediction errors, independently of SWE. These
+are historical-error-based uncertainty intervals, including for BSTS, and are not Bayesian
+posterior credible intervals. November 2025 is excluded because WETA was operating during
+that month; November 2026 is excluded from model fitting. These month-specific adaptations
+have historical cross-validation, but no separate independent validation dataset.
+
+All eight SWE and SD intervals include zero. Positive estimates at La Sal Upper do not
+establish enhancement; negative estimates at La Sal Lower do not establish suppression.
+The paired SD observations and analog-year comparison provide complementary context in
+Figure~\ref{fig:sd_month_clim} and Section~\ref{sec:evaluation}.
 
 \clearpage
 

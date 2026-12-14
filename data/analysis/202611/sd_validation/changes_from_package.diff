@@ -1,0 +1,118 @@
+--- package/analysis.py
++++ single_month/analysis.py
+@@ -19,7 +19,8 @@
+ from models.ridge_features import cold_features,warm_features,WARM_FEATURES
+ from uncertainty import summarize
+ ROOT=Path(__file__).resolve().parent
+-POOL=list(range(2013,2026));PAIRS={572:1153,1215:383}
++MONTH=11  # single-month copy: evaluation window is this calendar month
++POOL=list(range(2013,2025));PAIRS={572:1153,1215:383}
+ 
+ def fit_one(kind,target,year):
+     cold=kind.endswith('cold');bsts=kind.startswith('bsts')
+@@ -31,11 +32,12 @@
+             if cold:
+                 from models import bsts_cold_kernel as m
+                 f=pd.read_csv(ROOT/'data/station_daily.csv',parse_dates=['date']).set_index('date')
+-                f=f[[f'{target}_swe',f'{PAIRS[target]}_swe']].astype(float).mask(lambda x:x < -50).clip(lower=0)
+-                f=f[f.index.month.isin([12,1,2])].copy();f.columns=['observed','control']
+-                f['season']=f.index.year+(f.index.month>=10)
++                f=f[[f'{target}_snowdepth',f'{PAIRS[target]}_snowdepth']].astype(float).mask(lambda x:x < -50).clip(lower=0)
++                f=f[f.index.month.isin([MONTH])].copy();f.columns=['observed','control']
++                f['season']=f.index.year
+             else:
+                 from models import bsts_warm_kernel as m
++                m.TARGET_MONTHS=[MONTH]
+                 f=pd.read_csv(ROOT/'data/monthly_precipitation.csv',parse_dates=['date']).set_index('date')
+                 f=f[[str(target),str(PAIRS[target])]].rename(columns={str(target):'observed',str(PAIRS[target]):'control'})
+                 f['season']=f.index.year;f['month']=f.index.month
+@@ -59,35 +61,35 @@
+             base=pd.read_csv(ROOT/f'data/joined_accumulated_{target}.csv',parse_dates=['date'])
+             base['year']=base.date.dt.year;base['month']=base.date.dt.month;base['water_year']=base.year+(base.month>=10)
+             f,F=cold_features(base) if cold else (warm_features(base,'published'),WARM_FEATURES)
+-            periods=[('winter',[12,1,2])] if cold else [('spring',[4,5,6]),('july',[7]),('august',[8])]
++            if not cold:f[['ctrl_precip_lag1','ctrl_precip_lag3']]=f[['ctrl_precip_lag1','ctrl_precip_lag3']].fillna(0.0)
++            periods=[('month',[MONTH])]
+             parts=[]
+             for period,months in periods:
+-                outcome='swe' if cold else 'precip'
++                outcome='snowdepth' if cold else 'precip'
+                 sub=f[f.month.isin(months)].dropna(subset=F+['treat_'+outcome,'ctrl_'+outcome])
+-                tr=sub[sub.water_year.isin(training)];te=sub[sub.water_year==year].sort_values('date')
++                tr=sub[sub.year.isin(training)];te=sub[sub.year==year].sort_values('date')
+                 scaler=StandardScaler();x=scaler.fit_transform(tr[F].values);xt=scaler.transform(te[F].values)
+                 extra={}
+                 if cold:
+-                    model=RidgeCV(alphas=np.logspace(-3,3,50),cv=5).fit(x,(tr.treat_swe-tr.ctrl_swe).values)
+-                    pr=te.ctrl_swe.to_numpy()+model.predict(xt)
++                    model=RidgeCV(alphas=np.logspace(-3,3,50),cv=5).fit(x,(tr.treat_snowdepth-tr.ctrl_snowdepth).values)
++                    pr=te.ctrl_snowdepth.to_numpy()+model.predict(xt)
+                 else:
+                     wet=tr.treat_rain.to_numpy()==1
+                     occurrence=LogisticRegressionCV(Cs=np.logspace(-3,3,30),cv=5,penalty='l2',scoring='roc_auc',max_iter=1000,random_state=42).fit(x,tr.treat_rain)
+                     model=RidgeCV(alphas=np.logspace(-3,3,50),cv=min(5,int(wet.sum()))).fit(x[wet],tr.treat_precip.to_numpy()[wet])
+                     pr=occurrence.predict_proba(xt)[:,1]*model.predict(xt).clip(min=0)
+-                    extra={'logistic_C':float(occurrence.C_[0]),'precipitation_convention':'backward differences in all months'}
++                    extra={'logistic_C':float(occurrence.C_[0]),'precipitation_convention':'backward differences (package convention)'}
+                 parts.append(pd.DataFrame({'date':te.date.to_numpy(),'observed':te['treat_'+outcome].to_numpy(),'predicted':pr}))
+                 settings.append(dict(period=period,alpha=float(model.alpha_),n_training_observations=len(tr),**extra))
+             result=pd.concat(parts,ignore_index=True)
+         result=result.sort_values('date').reset_index(drop=True)
+-        if cold:
+-            expected=pd.date_range(pd.Timestamp(year-1,12,1),pd.Timestamp(year,3,1)-pd.Timedelta(days=1))
+-        elif bsts:
+-            expected=pd.date_range(f'{year}-04-01',f'{year}-08-01',freq='MS')
+-        else:expected=pd.date_range(f'{year}-04-01',f'{year}-08-31')
++        if bsts and not cold:
++            expected=pd.date_range(pd.Timestamp(year,MONTH,1),periods=1)
++        else:expected=pd.date_range(pd.Timestamp(year,MONTH,1),pd.Timestamp(year,MONTH,1)+pd.offsets.MonthEnd(0))
+         assert result.date.tolist()==expected.tolist(),(kind,target,year)
++        result['predicted']=result['predicted'].clip(lower=0)  # SD cannot be negative
+         result['departure']=result.observed-result.predicted;result['season']=year;result['target']=target
+-        result['model']='BSTS' if bsts else 'Ridge';result['outcome']='swe' if cold else 'precip'
++        result['model']='BSTS' if bsts else 'Ridge';result['outcome']='sd' if cold else 'precip'
+         for st in settings:st.update(target=target,control=PAIRS[target],test_season=year,training_seasons=training)
+         return result,settings,draws
+ 
+@@ -118,11 +120,11 @@
+             monthly.append(dict(target=t,season=y,month=month,**{c:float(agg(h[c])) for c in ['observed','predicted','departure']}))
+     for t,g in data.groupby('target'):
+         result,errors=summarize(g,cold)
+-        result.update(model='BSTS' if kind.startswith('bsts') else 'Ridge',outcome='swe' if cold else 'precip',station='Upper' if t==572 else 'Lower',target=t,season=2026)
++        result.update(model='BSTS' if kind.startswith('bsts') else 'Ridge',outcome='sd' if cold else 'precip',station='Upper' if t==572 else 'Lower',target=t,season=2026)
+         campaign.append(result);errors.rename('error').to_csv(dest/f'loso_errors_{t}.csv')
+     pd.DataFrame(seasonal).to_csv(dest/'seasonal_results.csv',index=False)
+     pd.DataFrame(monthly).to_csv(dest/'monthly_results.csv',index=False)
+     pd.DataFrame(campaign).to_csv(dest/'campaign_results.csv',index=False)
+     (dest/'fit_settings.json').write_text(json.dumps(settings,indent=2))
+-    (dest/'run_metadata.json').write_text(json.dumps(dict(kind=kind,history=POOL,campaign=2026,cold_window='December–February',warm_window='April–August',no_bias_subtraction=True,no_bootstrap=True,packages={n:version(n) for n in ['numpy','pandas','scipy','scikit-learn','matplotlib','threadpoolctl']},python=sys.version),indent=2))
++    (dest/'run_metadata.json').write_text(json.dumps(dict(kind=kind,history=POOL,campaign=2026,cold_window=f'calendar month {MONTH}',warm_window=f'calendar month {MONTH}',no_bias_subtraction=True,no_bootstrap=True,packages={n:version(n) for n in ['numpy','pandas','scipy','scikit-learn','matplotlib','threadpoolctl']},python=sys.version),indent=2))
+     print(pd.DataFrame(campaign)[['station','departure','P_NR_positive','lower95','upper95']].to_string(index=False))
+--- package/uncertainty.py
++++ single_month/uncertainty.py
+@@ -7,18 +7,20 @@
+ import pandas as pd
+ from scipy.stats import norm
+ 
++N_DAYS=30  # single-month copy: days in the evaluation month
++
+ def summarize(predictions, cold):
+     p=predictions.sort_values(['season','date'])
+     c=p[p.season==2026]
+-    h=p[p.season.between(2013,2025)]
+-    assert set(h.season)==set(range(2013,2026))
++    h=p[p.season.between(2013,2024)]
++    assert set(h.season)==set(range(2013,2025))
+     if cold:
+-        assert len(c)==90
++        assert len(c)==N_DAYS
+         # Exactly the same elapsed-day endpoint used for Ridge and BSTS:
+         # 1 December through 28 February, even in a leap winter.
+         # Historical fits themselves include Feb29 when present.
+-        held=h.groupby('season').head(90)
+-        assert held.groupby('season').size().eq(90).all()
++        held=h.groupby('season').head(N_DAYS)
++        assert held.groupby('season').size().eq(N_DAYS).all()
+         errors=held.groupby('season').departure.mean()
+         observed=float(c.observed.mean());predicted=float(c.predicted.mean())
+         z=1.96

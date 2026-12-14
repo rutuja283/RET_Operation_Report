@@ -8,6 +8,18 @@ the evaluation window to the report month, extends the frozen inputs through
 that month, and then runs the copy's own entry scripts. The original package
 is never modified. Untreated November/December history ends in 2024.
 
+With --snow-metric sd, run only the two cold-model entry scripts, replacing
+target and control SWE with observed snow depth in inches. Ridge retains its
+control precipitation/temperature features and fits the target-control depth
+difference. BSTS regresses target depth on control depth with its original
+season-reset sampler and priors (including automatic variance-prior scaling).
+This is an SD adaptation, not an original supplied SD model. The original SWE
+run and inputs are retained separately. SD uncertainty is recalculated from
+SD leave-one-year-out errors; no SWE uncertainty is reused.
+SD predictions are bounded below by zero before computing departures, both
+for held-out historical years and the campaign; the supplied SWE fits are
+unaffected. This prevents impossible negative snow depths inflating effects.
+
 Everything else is the package's code as delivered: models/ (feature builders
 and Gibbs samplers) is copied byte for byte, and the fits, seeds, CV grids and
 uncertainty rules in analysis.py and uncertainty.py are untouched apart from
@@ -102,7 +114,7 @@ PATCHES = [
 ]
 
 
-def build_code(pkg, dest, month, n_days, convention):
+def build_code(pkg, dest, month, n_days, convention, snow_metric="swe"):
     conv = "published" if convention == "package" else "forward"
     conv_text = ("backward differences (package convention)" if convention == "package"
                  else "forward differences (month total = next-month-start minus 1st)")
@@ -126,6 +138,18 @@ def build_code(pkg, dest, month, n_days, convention):
             else:
                 text = text.replace("between(2013,2025)", "between(2013,2024)")
                 text = text.replace("set(range(2013,2026))", "set(range(2013,2025))")
+        if name == "analysis.py" and snow_metric == "sd":
+            # Existing files contain both SWE and snowdepth. Change the actual
+            # response and paired control, not their values or physical units.
+            text = text.replace("_swe", "_snowdepth")
+            old = "outcome='swe' if cold else 'precip'"
+            assert text.count(old) == 2
+            text = text.replace(old, "outcome='snowdepth' if cold else 'precip'", 1)
+            text = text.replace("'swe' if cold else 'precip'", "'sd' if cold else 'precip'")
+            old = "        result['departure']=result.observed-result.predicted;result['season']=year;result['target']=target"
+            assert text.count(old) == 1
+            text = text.replace(old,
+                "        result['predicted']=result['predicted'].clip(lower=0)  # SD cannot be negative\n" + old)
         (dest / name).write_text(text)
         diff += difflib.unified_diff(original.splitlines(True), text.splitlines(True),
                                      f"package/{name}", f"single_month/{name}")
@@ -210,27 +234,50 @@ def main():
     p.add_argument("--dest", type=Path, default=None)
     p.add_argument("--workers", type=int, default=4)
     p.add_argument("--build-only", action="store_true", help="Create the working copy without running it")
+    p.add_argument("--snow-metric", choices=["swe", "sd"], default="swe",
+                   help="sd adapts and runs only Ridge/BSTS cold models for observed snow depth")
     args = p.parse_args()
     assert args.year == 2026, "the package hard-codes 2013-2025 history and a 2026 campaign"
 
     pkg = args.package.resolve()
     repo = Path(__file__).resolve().parent.parent
-    dest = (args.dest or repo / "output" / f"final_models_{args.year}{args.month:02d}_{args.precip_convention}").resolve()
+    suffix = "_sd" if args.snow_metric == "sd" else ""
+    dest = (args.dest or repo / "output" / f"final_models_{args.year}{args.month:02d}_{args.precip_convention}{suffix}").resolve()
     assert pkg not in [dest, *dest.parents], "destination must be outside the package"
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True)
     n_days = calendar.monthrange(args.year, args.month)[1]
-    build_code(pkg, dest, args.month, n_days, args.precip_convention)
+    build_code(pkg, dest, args.month, n_days, args.precip_convention, args.snow_metric)
     build_data(pkg, dest, args.daily_csv.resolve(), args.month, args.year, args.precip_convention)
+    if args.snow_metric == "sd":
+        # Require every selected daily SD reading; missing data cannot become zero.
+        history = list(range(2013, 2025 if args.month >= 11 else 2026))
+        daily = pd.read_csv(dest / "data/station_daily.csv", parse_dates=["date"])
+        selected = daily[(daily.date.dt.month == args.month) &
+                         daily.date.dt.year.isin(history + [args.year])]
+        depth_cols = [f"{s}_snowdepth" for s in set(PAIRS) | set(PAIRS.values())]
+        assert selected[depth_cols].notna().all().all()
+        assert selected[depth_cols].ge(0).all().all()
+        assert selected.groupby(selected.date.dt.year).size().eq(n_days).all()
+        (dest / "sd_adaptation.json").write_text(json.dumps(dict(
+            outcome="sd", units="inches of snow depth", aggregation="calendar-month mean",
+            untreated_history=history, campaign=args.year, month=args.month,
+            features_and_sampler_unchanged=True,
+            prediction_lower_bound=0.0,
+            bound_applies_to="campaign and every held-out historical prediction before aggregation",
+            uncertainty="departure +/- 1.96 * sample SD of held-out-year monthly mean errors",
+            source="supplied cold SWE models adapted to observed target/control snow depth",
+        ), indent=2))
     print(f"Working copy: {dest}")
     if args.build_only:
         return
 
-    for model in MODELS:
+    models = ["ridge_cold", "bsts_cold"] if args.snow_metric == "sd" else MODELS
+    for model in models:
         subprocess.run([sys.executable, "-W", "ignore", f"{model}.py", "--workers", str(args.workers)],
                        cwd=dest, check=True)
-    out = pd.concat([pd.read_csv(dest / "outputs" / m / "campaign_results.csv") for m in MODELS], ignore_index=True)
+    out = pd.concat([pd.read_csv(dest / "outputs" / m / "campaign_results.csv") for m in models], ignore_index=True)
     cols = ["model", "outcome", "station", "observed", "predicted", "departure", "lower95", "upper95",
             "P_NR_positive", "loso_error_sd", "loso_mean_error"]
     out[cols].to_csv(dest / "campaign_results_all.csv", index=False)
