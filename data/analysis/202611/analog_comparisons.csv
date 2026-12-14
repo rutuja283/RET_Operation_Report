@@ -1,0 +1,13 @@
+method,target,control,metric,analog_years,observed_gap,expected_gap,departure
+five_driest_targets,La sal upper,Buckboard Flat,precip,"2017,2021,2018,2022,2020",-4.0,0.10000000000000005,-4.1
+five_driest_targets,La sal upper,Buckboard Flat,swe_end,"2017,2021,2018,2022,2020",0.20000000000000018,-0.19999999999999996,0.40000000000000013
+five_driest_targets,La sal upper,Buckboard Flat,sd_end,"2017,2021,2018,2022,2020",2.0,0.0,2.0
+five_closest_control_precip,La sal upper,Buckboard Flat,precip,"2019,2013,2015,2020,2016",-4.0,-0.060000000000000234,-3.94
+five_closest_control_precip,La sal upper,Buckboard Flat,swe_end,"2019,2013,2015,2020,2016",0.20000000000000018,-0.8799999999999999,1.08
+five_closest_control_precip,La sal upper,Buckboard Flat,sd_end,"2019,2013,2015,2020,2016",2.0,-0.8,2.8
+five_driest_targets,Lasal Mtn lower,Camp jackson,precip,"2017,2021,2018,2022,2020",-3.5999999999999996,-0.11999999999999966,-3.48
+five_driest_targets,Lasal Mtn lower,Camp jackson,swe_end,"2017,2021,2018,2022,2020",-2.0,-0.12,-1.88
+five_driest_targets,Lasal Mtn lower,Camp jackson,sd_end,"2017,2021,2018,2022,2020",-2.0,-0.4,-1.6
+five_closest_control_precip,Lasal Mtn lower,Camp jackson,precip,"2019,2013,2015,2016,2024",-3.5999999999999996,-0.8399999999999999,-2.76
+five_closest_control_precip,Lasal Mtn lower,Camp jackson,swe_end,"2019,2013,2015,2016,2024",-2.0,-0.64,-1.3599999999999999
+five_closest_control_precip,Lasal Mtn lower,Camp jackson,sd_end,"2019,2013,2015,2016,2024",-2.0,-0.2,-1.8

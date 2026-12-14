@@ -123,7 +123,7 @@ def target_month_precip_ranking_dataframe(
 ):
     """
     For each calendar year in [climatology_start_year, report_year - 1], compute
-    report-month total precip (last day minus 1st) at each **target** station,
+    report-month total precip (next-month first day minus first day) at each **target** station,
     the mean of available targets, and flag the five driest years by that mean.
 
     Returns (DataFrame, analog_years, month_precip_by_year dict).
@@ -134,7 +134,8 @@ def target_month_precip_ranking_dataframe(
     if data is None:
         data = load_enhancement_station_data(pairs)
 
-    years_to_rank = [y for y in range(climatology_start_year, report_year) if y != report_year]
+    years_to_rank = [y for y in range(climatology_start_year, report_year)
+                     if pd.Timestamp(y, month, 1) + pd.offsets.MonthEnd(0) < pd.Timestamp(2025, 11, 15)]
     month_precip_by_year = {}
     rows = []
     for y in years_to_rank:
@@ -295,7 +296,7 @@ def compute_enhancement_table(month=2, year=2026, *, pairs=None, data=None):
     latex_lines.extend([
         "    \\hline",
         "  \\end{tabular}",
-        f"  \\caption{{{month_name} {year} enhancement (MATLAB-style): month-end snow depth and SWE, and calendar-month precipitation totals, at each La Sal site minus its Abajo pair; expected gap $=$ mean of those gaps in the five driest {month_name}s since 2013 ({', '.join(map(str, analog_years))}), selected by average {month_name} precipitation at La sal upper and Lasal Mtn lower; enhancement $=$ report-year gap minus expected gap.}}",
+        f"  \\caption{{{month_name} {year} enhancement (MATLAB-style): month-end snow depth and SWE, and calendar-month precipitation totals, at each La Sal site minus its Abajo pair; expected gap $=$ mean of those gaps in the five driest untreated {month_name}s since 2013 ({', '.join(map(str, analog_years))}), selected by average {month_name} precipitation at La sal upper and Lasal Mtn lower; enhancement $=$ report-year gap minus expected gap.}}",
         "  \\label{fig:enhancement}",
         "\\end{table}",
     ])
@@ -333,7 +334,7 @@ def main():
         month_nm = calendar.month_name[args.month]
         print(
             f"\n{month_nm} total precip (in) by calendar year — SNOTEL month total "
-            f"(last day minus 1st) at La sal upper and Lasal Mtn lower; "
+            f"(next-month first day minus first day) at La sal upper and Lasal Mtn lower; "
             f"`mean_targets` is the average of the two when both exist.\n"
             f"Five driest analog years for enhancement table: {analog_preview}\n"
         )

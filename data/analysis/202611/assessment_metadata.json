@@ -1,0 +1,48 @@
+{
+  "month": 11,
+  "year": 2026,
+  "untreated_history": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "first_operation": "2025-11-15",
+  "wet_days": [
+    1,
+    2,
+    3,
+    4,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    19,
+    20,
+    22,
+    23,
+    30
+  ],
+  "wet_day_threshold_in": 0.05,
+  "analog_years": [
+    2017,
+    2021,
+    2018,
+    2022,
+    2020
+  ],
+  "precip_definition": "PREC(next month first day) - PREC(month first day)",
+  "snow_plot_definition": "mean of daily start-of-day values; >=90% completeness",
+  "analog_snow_definition": "last calendar day's start-of-day value",
+  "interpretation": "Descriptive departures, not estimates of an identified causal effect"
+}

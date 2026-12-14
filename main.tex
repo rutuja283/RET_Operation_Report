@@ -1,5 +1,5 @@
 % =========================================================
-% La Sal Ops Report (Nov 2026) — October operating period
+% La Sal Ops Report (Dec 2026) — November operating period
 % Structure aligned with La_Sal_Operations_Report_July_v00a
 % =========================================================
 \documentclass[11pt]{article}
@@ -7,7 +7,8 @@
 % -------------------------
 % Page + packages
 % -------------------------
-\usepackage[margin=1in]{geometry}
+\usepackage[letterpaper,left=1in,right=1in,top=0.6in,bottom=0.6in,includeheadfoot,headheight=80pt,headsep=16pt,footskip=24pt]{geometry}
+\usepackage[table]{xcolor}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -17,7 +18,6 @@
 \usepackage{enumitem}
 \usepackage{pdfpages}
 \usepackage{fancyhdr}
-\usepackage[table]{xcolor}
 \usepackage{titlesec}
 \usepackage{colortbl}
 \usepackage{subcaption}
@@ -59,7 +59,7 @@
 \titlespacing*{\section}{0pt}{8pt}{6pt}
 \titlespacing*{\subsection}{0pt}{6pt}{4pt}
 
-\setlength{\headheight}{70pt}
+\setlength{\headheight}{80pt}
 \setlength{\headsep}{16pt}
 \renewcommand{\headrulewidth}{0pt}
 
@@ -85,11 +85,11 @@
 
 \begin{document}
 
-% Cover (replace with November cover PDF when available)
+% December report cover — November operating period
 \includepdf[
   pages=1,
   pagecommand={\thispagestyle{empty}}
-]{coverpage_october.pdf}
+]{coverpage_december.pdf}
 
 \pagenumbering{arabic}
 \setcounter{page}{1}
@@ -103,7 +103,7 @@
 % =========================
 \section{Control Page}
 
-\textbf{Document:}\hspace{0.8em}PI25003\_La\_Sal\_OpsReport\_NOV2026\_v00a.pdf\\
+\textbf{Document:}\hspace{0.8em}PI25003\_La\_Sal\_OpsReport\_DEC2026\_v00a.pdf\\
 \textbf{Revision:}\hspace{0.98em}0.0a
 
 \vspace{7pt}
@@ -125,7 +125,7 @@
 \textbf{Ver \#} & \textbf{Comments} & \textbf{Author} & \textbf{Date} \\
 \hline
 0.0a & Original Document Development -- Draft &
-Jeffrey Chagnon; Rutuja Dongre; Scott Morris & 11/12/2026 \\
+Jeffrey Chagnon; Rutuja Dongre; Scott Morris & 12/14/2026 \\
 \hline
 \end{tabular}
 \end{table}
@@ -141,43 +141,42 @@ This report provides a preliminary review of the Weather Enhancement Technology 
 installed by Rain Enhancement Technologies (RET) on the Flat Iron Mesa, outside Moab, Utah.
 WETA is a self-sufficient and ``off grid'' solution installed to provide enhancement of precipitation,
 including snowfall during the cold season and rainfall during the warm season. The present report focuses specifically
-on October 2026.
+on November 2026.
 
 \subsection{Operational Summary}
 
 \begin{enumerate}
-  \item This report covers 31 days from 10/01/2026 to 10/31/2026.
+  \item This report covers 30 days from 11/01/2026 to 11/30/2026.
   \begin{enumerate}[label=\alph*.]
-    \item WETA operated on twelve days in October 2026.
-    \item Precipitation was observed on eighteen days in October at one or more La Sal SNOTEL sites.
+    \item WETA operated continuously from 0732 on 11/13/2026 to 0838 on 11/24/2026,
+    an elapsed period of 11 days, 1 hour, and 6 minutes spanning parts of twelve calendar days.
+    \item Precipitation was observed on fifteen days at one or more La Sal SNOTEL sites.
   \end{enumerate}
-  \item October 2026 was the wettest October in the comparison record (2013--2025; 2021--2025
-  at Gold Basin) at all three La Sal sites. The Abajo controls were wetter still, so all three
-  target-minus-control differences were negative. The month was exceptionally wet across the
-  region, and a single month does not support definitive attribution.
-  \item Ridge, BSTS, and analog-year estimates for October precipitation and snow water
-  equivalent do not indicate enhancement at La Sal Upper or La Sal Lower.
-  \item The first snow of the season was recorded in mid-October. Snow cover was shallow and
-  short-lived at La Sal Upper and La Sal Lower and was still present at Gold Basin at the end
-  of the month. October snow water equivalent was within the range of previous Octobers at
-  every site (Figure~\ref{fig:swe_month_clim}). Because the snowpack was only beginning to
-  form, this report continues to focus on accumulated precipitation.
-  \item The longest continuous operating period was 7 days, from 10/07/2026 to 10/13/2026.
+  \item November precipitation was above the historical mean at all three La Sal targets.
+  The Abajo controls were wetter, and the target-minus-control precipitation differences
+  were below their untreated historical ranges. This comparison does not indicate
+  precipitation enhancement.
+  \item Snow water equivalent (SWE) and snow depth (SD) show a mixed spatial pattern.
+  La Sal Upper had a modest positive snow departure relative to its control, within
+  historical variability; La Sal Lower had less snow than its control. Gold Basin's
+  monthly mean SWE and SD differences were above its short historical range.
+  These contrasts alone do not establish a treatment effect.
+  \item Ridge and BSTS estimates show a positive SWE departure at La Sal Upper, but their
+  uncertainty intervals include zero. The analog-year snow comparison has the same sign.
+  The evidence does not establish enhancement in precipitation, SWE, or SD for November.
 \end{enumerate}
 
 \subsection{Actions and Improvements}
 
 \begin{enumerate}
-  \item This report evaluates October precipitation using the same methods applied during the
-  warm season, including comparisons between observations in the La Sal Mountains
-  and selected reference stations from the NRCS SNOTEL network. Candidate stations were
-  assessed based on historical correlation with the La Sal target sites, geographic relationship
-  to the treatment area, elevation and climatic setting, and consistency of the available
-  precipitation records. Primary controls are Abajo Mountains SNOTEL pairs
-  (Buckboard Flat and Camp Jackson).
-  \item Installation of additional instrumentation in the La Sal Mountains is planned for this summer,
-  pending the necessary USDA Forest Service permitting and approvals.
-  \item Methods of evaluation for warm-season precipitation are being tested presently, including
+  \item This report evaluates November precipitation, SWE, and SD using paired observations
+  in the La Sal and Abajo Mountains. Separate monthly box plots show all three measures.
+  The historical baseline excludes November 2025 because WETA operations began during that
+  month. Snow comparisons are interpreted alongside precipitation, temperature-dependent
+  melt and settling, and differences in site elevation.
+  \item Installation of additional instrumentation in the La Sal Mountains remains subject to
+  the necessary USDA Forest Service permitting and approvals.
+  \item Further precipitation evaluation methods under consideration include
   incorporation of data from the Multi-Radar Multi-Sensor (MRMS) dataset and secondary
   consistency checks against NWS Cooperative Observer Program (COOP) stations.
   \item WETA operations will continue to target predicted precipitation events that are not considered
@@ -194,15 +193,16 @@ on October 2026.
 \section{Operations Summary}
 
 Figure~\ref{fig:operations_schedule} details the operating schedule during the reporting period.
-Green highlighting indicates periods when WETA was operational. WETA was operated during
-periods when forecasts indicated any chance of precipitation over the target area, including
-marginal cases involving scattered light showers. Shutdowns at 0908 on 10/13/2026 and at
-1300 on 10/20/2026 were enacted because of flood risk.
+Green highlighting indicates periods when WETA was operational. The new operating record
+logs one continuous November run, beginning at 0732 on 13 November and ending at 0838 on
+24 November. WETA was off before and after that interval. No shutdown reason is recorded
+for 24 November. The shutdown date includes a partial operating day even though its table
+row is not shaded.
 
 \begin{figure}[h!]
   \centering
   \input{operations_table.tex}
-  \caption{WETA operating schedule during October 2026. Green highlighting indicates periods of operation.}
+  \caption{WETA operating schedule during November 2026. Green highlighting indicates periods of operation.}
   \label{fig:operations_schedule}
 \end{figure}
 
@@ -215,17 +215,20 @@ marginal cases involving scattered light showers. Shutdowns at 0908 on 10/13/202
 
 \subsection{Summary of Precipitation Events}
 
-Figure~\ref{fig:precip} presents the daily time-series of precipitation measured at SNOTEL sites in
-the region. October precipitation was heavy and fell mainly in two multi-day storms, on
-10--14 October and 21--22 October, with smaller events on 24--25 and 30--31 October. The
-10--14 October storm produced about half of the month's precipitation at each La Sal site,
-including the largest daily totals on 10 October. WETA was operating during that storm until
-the flood-risk shutdown on the morning of 13 October, and was off during the 21--22 October
-storm following the 20 October shutdown.
+Figure~\ref{fig:precip} presents daily precipitation measured at the three La Sal SNOTEL
+sites. The largest event occurred at the beginning of November, before WETA was switched on.
+More than half of each target's monthly total fell before the operating interval. Further
+precipitation on 13--14, 17--20, and 23 November overlapped operations. A small additional
+amount was recorded at Gold Basin on 30 November.
+
+Precipitation is the liquid-water equivalent of rain and snow measured by the storage gauge.
+Daily totals use the following morning's accumulation minus the current morning's value;
+November totals therefore use 1 December minus 1 November. Snow water equivalent and snow
+depth describe snow already on the ground and are not summed over the month.
 
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=1.05\textwidth]{plots/202610_PrecipSummary_Report_v02.png}
+  \includegraphics[width=\textwidth]{plots/202611_PrecipSummary_Report_v02.png}
   \caption{Summary of daily accumulated precipitation at La Sal Upper, La Sal Lower, and Gold
   Basin SNOTEL sites. Green shading indicates WETA operating periods.}
   \label{fig:precip}
@@ -233,12 +236,13 @@ storm following the 20 October shutdown.
 
 \clearpage
 
-\subsection{Evaluation of Precipitation Enhancement}
+\subsection{Evaluation of Precipitation and Snow Enhancement}
 \label{sec:evaluation}
  
-Enhancement is evaluated by comparing accumulated precipitation at target sites in the La Sal
-Mountains against control sites outside the treatment area, using records from the SNOTEL
-locations. Candidate
+Enhancement is assessed by comparing precipitation, SWE, and SD at La Sal target sites with
+paired controls outside the intended treatment area and with their historical differences.
+A positive difference or departure is an observational signal; it does not by itself establish
+a causal effect of WETA. Candidate
 control sites were drawn from two observing networks: NRCS SNOTEL and NWS COOP.
 
 The Abajo Mountains provide the primary controls. Buckboard Flat and Camp Jackson
@@ -249,7 +253,9 @@ to westerly flow, and sufficiently removed from the intended treatment area to m
 likelihood of treatment influence. On this basis the analysis adopts three pairs: La Sal Upper
 with Buckboard Flat, La Sal Lower with Camp Jackson (assigned on elevation match and to avoid
 dependence of all pairs on a single control gauge), and Gold Basin with Buckboard Flat. These
-are the pairs presented in Figures~\ref{fig:precip_month_clim} and~\ref{fig:swe_month_clim}.
+are the pairs presented in Figures~\ref{fig:precip_month_clim}, \ref{fig:swe_month_clim},
+and~\ref{fig:sd_month_clim}. The warm-season correlation screening is not a separate
+validation of these pairs for early-winter snow conditions.
 
 Two further groups of stations were examined and assigned supporting rather than primary roles.
 Three SNOTEL sites in adjacent ranges---Columbine Pass, Lone Cone and East Willow
@@ -264,55 +270,65 @@ only; they lie well below the targets in semi-arid valley and desert-floor setti
 manually read daily gauges whose observation-time convention does not align with the automated
 SNOTEL record, and are subject to observer-dependent gaps.
 
-The same pairs and method are applied to October, the first month after the warm season.
-Turning to the reporting period, the following observations are made.
- 
+The box plots use one value per November per year: full-month precipitation totals and
+monthly means of daily SWE and SD. The untreated baseline is 2013--2024 at La Sal Upper
+and Lower and 2021--2024 at Gold Basin, using only paired years with available observations.
+November 2025 is excluded because WETA began operating on 15 November 2025. Red markers
+show November 2026 and are excluded from the boxes. Snow means require at least 90\% of the
+month's daily observations; November 2026 has complete records at all five primary sites.
+
+The following observations are made for November 2026.
 \begin{enumerate}
-  \item October 2026 was far above climatology at La Sal Upper, La Sal Lower, and Gold Basin.
-        Each site recorded its wettest October of the comparison record.
-  \item Precipitation at the La Sal SNOTEL sites fell mainly in two multi-day storms. WETA was
-        operating during the first storm until the flood-risk shutdown and was off during the
-        second.
-  \item The Abajo controls were wetter still. Both exceeded their previous October maxima by
-        a wide margin, so the target-minus-control differences for October 2026 were negative
-        at all three pairs.
-  \item Those differences sit below the climatological range at the La Sal Upper and Gold Basin
-        pairs and near the bottom of the range at the La Sal Lower pair. The lowest October
-        differences previously on record at all three pairs occurred in October 2025, before
-        WETA operations began, which was also a wet October at the Abajo controls. No claim of
-        enhancement is made for October in isolation.
-  \item The regional reference gauges show the same picture. Columbine Pass, Lone Cone, and
-        East Willow Creek each recorded their wettest October of the comparison record, so the
-        month was exceptionally wet across the surrounding ranges, with the heaviest totals at
-        the Abajo controls. The negative target-minus-control differences therefore sit
-        against an exceptionally wet regional background.
-  \item The low-elevation COOP check is consistent with that picture at Arches NP HQS, which was
-        far wetter than its usual October. Blanding did not report during October 2026 and is
-        omitted from this month's check.
-  \item The Gold Basin comparison is shown for completeness, but its distribution should be
-        interpreted with caution: the site entered service in October 2021, so only a few paired
-        October observations are available and its climatological range is correspondingly
-        poorly constrained.
-  \item October snow water equivalent was low, as expected this early in the season
-        (Figure~\ref{fig:swe_month_clim}). The October mean at every target and control site
-        was within the range of previous Octobers, and so were the target-minus-control
-        differences at all three pairs. The snow water equivalent comparison therefore shows
-        no departure from climatology.
-  \item Ridge, BSTS, and analog-year estimates were also examined for October precipitation
-        and snow water equivalent at La Sal Upper and La Sal Lower. None indicates
-        enhancement. Because the Abajo controls were far outside their previous October
-        range, these estimates are extrapolations and are not reported numerically.
+  \item \textbf{Precipitation.} All targets were wetter than their historical November means,
+  and Gold Basin exceeded its short baseline range. Both Abajo controls exceeded their
+  historical November maxima. All three target-minus-control differences were negative
+  and below their respective baseline ranges, giving no positive precipitation enhancement
+  signal in the paired-gauge comparison.
+  \item \textbf{SWE.} The La Sal Upper monthly mean difference was slightly above its historical
+  mean but within the historical range. La Sal Lower's difference was negative and slightly
+  below its historical range. Gold Basin's mean difference was positive and above its
+  short historical range. Snow cover was already present at Gold Basin before November's
+  operating interval, so the monthly mean also reflects antecedent snow.
+  \item \textbf{Snow depth.} La Sal Upper's monthly mean difference was above its historical
+  mean but within the historical range. La Sal Lower's difference was below its historical
+  mean and within the range. Gold Basin's difference exceeded its short historical range.
+  Depth responds to settling, melt, density, wind redistribution, and local exposure as
+  well as snowfall; a depth increase is not equivalent to increased water accumulation.
+  \item \textbf{Analog-year check.} The established five-driest-year method selects Novembers
+  2017, 2021, 2018, 2022, and 2020 from the untreated baseline. It compares full-month
+  precipitation and the start-of-day SWE and SD readings on 30 November. The precipitation
+  departures are negative at both Upper and Lower. SWE and SD departures are positive at
+  Upper and negative at Lower. Selecting the five closest historical years by control
+  precipitation instead gives the same signs. Neither selection closely matches this
+  unusually wet November, and these estimates are descriptive rather than causal.
+  \item \textbf{Ridge and BSTS check.} The supplied model scripts were rerun for November,
+  with the same fitting and uncertainty procedures and with November 2025 excluded from
+  training. Both models give negative precipitation departures at Upper and Lower and
+  positive SWE departures at Upper, with negative SWE departures at Lower. Every
+  uncertainty interval includes zero. The original precipitation convention uses changes
+  assigned to the observation date, so its boundary days differ from the full-calendar-month
+  plots. These are single-month adaptations of the supplied models, not separately validated
+  November models. The supplied scripts do not model SD; its evaluation uses the paired
+  observations and analog-year comparison.
+  \item \textbf{Regional context.} Columbine Pass, Lone Cone, and East Willow Creek were all
+  wetter than their historical November means. Arches NP HQS also had an above-average
+  November using complete historical months. Blanding had no November observations and is
+  omitted. The target-control precipitation deficits occurred against a broadly wet region.
+  \item \textbf{Interpretation.} A modest positive snow signal at Upper and a larger one at
+  Gold Basin warrant continued monitoring. Gold Basin has only four untreated Novembers,
+  and differences in snow retention and elevation can produce such contrasts without a
+  treatment effect. Together with the off-period rainfall and unusually wet controls,
+  the evidence does not support a confirmed enhancement claim for November.
 \end{enumerate}
- 
 
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=\textwidth]{plots/202610_PrecipMonthTotal_LaSalTreatments.png}
-  \caption{Box and whisker plots demonstrating SNOTEL-measured climatological October accumulated
+  \includegraphics[width=\textwidth]{plots/202611_PrecipMonthTotal_LaSalTreatments.png}
+  \caption{Box and whisker plots demonstrating SNOTEL-measured historical November accumulated
   precipitation at (top row, left to right) La Sal Upper, Buckboard Flat, and the difference;
   (middle row) La Sal Lower, Camp Jackson, and the difference; and (bottom row) Gold Basin,
   Buckboard Flat, and the difference. Red circles indicate accumulated precipitation for
-  October 2026.}
+  November 2026.}
   \label{fig:precip_month_clim}
 \end{figure}
 
@@ -320,13 +336,26 @@ Turning to the reporting period, the following observations are made.
 
 \begin{figure}[h!]
   \centering
-  \includegraphics[width=\textwidth]{plots/202610_SWEMonthMean_LaSalTreatments.png}
-  \caption{Box and whisker plots demonstrating SNOTEL-measured climatological October snow
+  \includegraphics[width=\textwidth]{plots/202611_SWEMonthMean_LaSalTreatments.png}
+  \caption{Box and whisker plots demonstrating SNOTEL-measured historical November snow
   water equivalent at (top row, left to right) La Sal Upper, Buckboard Flat, and the difference;
   (middle row) La Sal Lower, Camp Jackson, and the difference; and (bottom row) Gold Basin,
   Buckboard Flat, and the difference. Each value is the mean of daily snow water equivalent
-  over October. Red circles indicate October 2026.}
+  over November. Red circles indicate November 2026.}
   \label{fig:swe_month_clim}
+\end{figure}
+
+\clearpage
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\textwidth]{plots/202611_SDMonthMean_LaSalTreatments.png}
+  \caption{Box and whisker plots of November snow depth at (top row) La Sal Upper,
+  Buckboard Flat, and the difference; (middle row) La Sal Lower, Camp Jackson, and the
+  difference; and (bottom row) Gold Basin, Buckboard Flat, and the difference. Each value
+  is the mean of daily snow depth over November. Red circles indicate November 2026.
+  Historical years and data-completeness requirements are the same as for the SWE plot.}
+  \label{fig:sd_month_clim}
 \end{figure}
 
 \clearpage
@@ -341,18 +370,19 @@ Turning to the reporting period, the following observations are made.
 \arrayrulecolor{tableborder}
 \setlength{\arrayrulewidth}{0.8pt}
 
-\begin{figure}[h!]
-\centering
-\begin{longtable}{|>{\centering\arraybackslash}p{3cm}|
-                  >{\centering\arraybackslash}p{4.5cm}|
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\centering\arraybackslash}p{2.6cm}|
+                  >{\centering\arraybackslash}p{4.0cm}|
                   >{\RaggedRight\arraybackslash}p{5.5cm}|
-                  >{\centering\arraybackslash}p{2.5cm}|}
+                  >{\centering\arraybackslash}p{2.2cm}|}
+\caption{Data sources used in this report.}\label{fig:data_sources}\\
 \hline
 \rowcolor{headerbg}
 \makecell[c]{\textbf{Type of} \\ \textbf{Data Source}} &
 \makecell[c]{\textbf{Specific} \\ \textbf{Locations}} &
 \makecell[c]{\textbf{Data} \\ \textbf{Description}} &
-\makecell[c]{\textbf{Granularity/} \\ \textbf{Frequency}} \\
+\makecell[c]{\textbf{Reporting} \\ \textbf{interval}} \\
 \hline
 \endfirsthead
 
@@ -361,7 +391,7 @@ Turning to the reporting period, the following observations are made.
 \makecell[c]{\textbf{Type of} \\ \textbf{Data Source}} &
 \makecell[c]{\textbf{Specific} \\ \textbf{Locations}} &
 \makecell[c]{\textbf{Data} \\ \textbf{Description}} &
-\makecell[c]{\textbf{Granularity /} \\ \textbf{Frequency}} \\
+\makecell[c]{\textbf{Reporting} \\ \textbf{interval}} \\
 \hline
 \endhead
 
@@ -389,14 +419,14 @@ Hourly \\
 SNOTEL
 (treatment sites) &
 Gold Basin, UT (1304); La Sal Upper, UT (572); La Sal Lower, UT (1215) &
-Accumulated precipitation (all-season storage gauge) and snow water equivalent &
+Accumulated precipitation (all-season storage gauge), snow water equivalent, and snow depth &
 Daily \\
 \hline
 
 SNOTEL
 (control sites) &
 Buckboard Flat, UT (1153); Camp Jackson, UT (383) &
-Accumulated precipitation and snow water equivalent; Abajo Mountains control pairs &
+Accumulated precipitation, snow water equivalent, and snow depth; Abajo Mountains control pairs &
 Daily \\
 \hline
 
@@ -415,8 +445,11 @@ Daily \\
 \hline
 
 \end{longtable}
-\caption{Data sources used in this report.}
-\label{fig:data_sources}
-\end{figure}
+}
+
+SNOTEL observations were retrieved from the \href{https://wcc.sc.egov.usda.gov/reportGenerator/}{NRCS Report Generator}
+through 1 December 2026; COOP observations were retrieved from \href{https://www.rcc-acis.org/}{ACIS}
+through 30 November 2026. Retrieval date: 14 December 2026. The operating schedule is
+from the supplied Flat Iron HVG operating record, version 01 (7).
 
 \end{document}

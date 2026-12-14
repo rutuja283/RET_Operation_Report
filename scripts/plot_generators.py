@@ -673,13 +673,15 @@ def _plot_month_value_climatology(
     One row of three panels per treatment-control pair: treatment, control, and
     treatment minus control. `value_for(station, year)` returns one value per
     year for the report month (or None). Boxes = prior years
-    (climatology_start_year .. year-1); red markers = report year (excluded from boxes).
+    (prior years ending before first WETA operation on 15 November 2025);
+    red markers = report year (excluded from boxes).
     """
     month_name = calendar.month_name[month]
     n_rows = len(pairs)
     fig, axes = plt.subplots(n_rows, 3, figsize=(8.8, 3.0 * n_rows), squeeze=False)
 
-    clim_years = [y for y in range(climatology_start_year, year) if y < year]
+    clim_years = [y for y in range(climatology_start_year, year)
+                  if pd.Timestamp(y, month, 1) + pd.offsets.MonthEnd(0) < pd.Timestamp(2025, 11, 15)]
     box_label = month_name  # x-axis tick: calendar month only (e.g. April)
 
     for row, (treat, ctrl) in enumerate(pairs):
@@ -862,13 +864,18 @@ def plot_month_swe_mean_climatology_treatments(
     pairs=None,
     climatology_start_year=2013,
     output_file=None,
+    metric="swe",
 ):
     """
     Same layout as plot_month_precip_total_climatology_treatments, for snow water
-    equivalent: one row per treatment–control pair showing the calendar-month mean of
-    daily SWE at treatment, at control, and treatment minus control. Boxes = prior years
+    equivalent (metric="swe") or snow depth (metric="sd"): one row per pair
+    showing calendar-month means at treatment, control, and their difference. Boxes = prior years
     (climatology_start_year .. year-1); red markers = report year (excluded from boxes).
     """
+    if metric not in ("swe", "sd"):
+        raise ValueError("metric must be swe or sd")
+    title_metric = "snow water equivalent" if metric == "swe" else "snow depth"
+    filename_metric = "SWE" if metric == "swe" else "SD"
     if pairs is None:
         pairs = _default_report_pairs()
 
@@ -881,8 +888,8 @@ def plot_month_swe_mean_climatology_treatments(
         loaded = load_station_data(station)
         if loaded is not None:
             df, date_col = loaded
-            swe_col, kind = _find_swe_or_snow_depth_column(df, prefer_swe=True)
-            if kind == "swe":
+            swe_col, kind = _find_swe_or_snow_depth_column(df, prefer_swe=(metric == "swe"))
+            if kind == ("swe" if metric == "swe" else "depth"):
                 station_ctx[station] = (df, date_col, swe_col)
         return station_ctx[station]
 
@@ -894,16 +901,16 @@ def plot_month_swe_mean_climatology_treatments(
         return _month_swe_mean(df, date_col, swe_col, y, month)
 
     if output_file is None:
-        output_file = PLOTS_DIR / f"{year}{month:02d}_SWEMonthMean_LaSalTreatments.{PLOT_FORMAT}"
+        output_file = PLOTS_DIR / f"{year}{month:02d}_{filename_metric}MonthMean_LaSalTreatments.{PLOT_FORMAT}"
 
     return _plot_month_value_climatology(
         month,
         year,
         pairs,
         mean_for,
-        ylabel="Mean SWE (in)",
+        ylabel="SWE (in)" if metric == "swe" else "Snow depth (in)",
         suptitle=(
-            f"{calendar.month_name[month]} mean snow water equivalent (SNOTEL) — "
+            f"{calendar.month_name[month]} {title_metric} (SNOTEL) — "
             "treatment, control, and difference vs prior years"
         ),
         output_file=output_file,

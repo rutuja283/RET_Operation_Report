@@ -212,9 +212,15 @@ def generate_all_plots(month, year, operations_csv=None,
     except Exception as e:
         print(f"   Error: {e}")
 
-    # 6. Warm-season (April through report month) precip climatology; warm season only
+    print("\n6. Generating month snow-depth climatology boxplots...")
+    out = plot_month_swe_mean_climatology_treatments(
+        month, year, pairs=REPORT_STATION_PAIRS, metric="sd"
+    )
+    print(f"   OK: {out}")
+
+    # 7. Warm-season (April through report month) precip climatology; warm season only
     if 4 <= month <= 9:
-        print("\n6. Generating April–report-month precip climatology boxplots...")
+        print("\n7. Generating April–report-month precip climatology boxplots...")
         try:
             season_months = list(range(4, month + 1))
             out = plot_seasonal_precip_total_climatology(

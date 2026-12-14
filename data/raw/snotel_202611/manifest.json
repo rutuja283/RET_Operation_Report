@@ -1,0 +1,66 @@
+[
+  {
+    "station": "La sal upper",
+    "rows": 5449,
+    "last": "2026-12-01 00:00:00",
+    "sha256": "561e646eee40772a7997c3373d4f4b931fceb1892a442bdcd9d7ac480901bdd0",
+    "url": "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customMultiTimeSeriesGroupByStationReport/daily/start_of_period/572:UT:SNTL%7Cid=%22%22%7Cname/2012-01-01,2026-12-01/WTEQ::value,SNWD::value,PREC::value?fitToScreen=false",
+    "retrieved_on": "2026-12-14"
+  },
+  {
+    "station": "Gold Basin",
+    "rows": 1894,
+    "last": "2026-12-01 00:00:00",
+    "sha256": "8b6d5dfffec2cc857d4d60b5f4f41a0f9f80f30a7cadbf463e5aed4463d363fe",
+    "url": "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customMultiTimeSeriesGroupByStationReport/daily/start_of_period/1304:UT:SNTL%7Cid=%22%22%7Cname/2012-01-01,2026-12-01/WTEQ::value,SNWD::value,PREC::value?fitToScreen=false",
+    "retrieved_on": "2026-12-14"
+  },
+  {
+    "station": "Buckboard Flat",
+    "rows": 5310,
+    "last": "2026-12-01 00:00:00",
+    "sha256": "62f56a835fe448b19efd991ca8b5daa2c9a6bd9b5300609dfcad615677adaf50",
+    "url": "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customMultiTimeSeriesGroupByStationReport/daily/start_of_period/1153:UT:SNTL%7Cid=%22%22%7Cname/2012-01-01,2026-12-01/WTEQ::value,SNWD::value,PREC::value?fitToScreen=false",
+    "retrieved_on": "2026-12-14"
+  },
+  {
+    "station": "Camp jackson",
+    "rows": 5449,
+    "last": "2026-12-01 00:00:00",
+    "sha256": "a69e99423ef069f5c1029d17c0fadf2e45b0b1efa1ae0184baf281fca08b8669",
+    "url": "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customMultiTimeSeriesGroupByStationReport/daily/start_of_period/383:UT:SNTL%7Cid=%22%22%7Cname/2012-01-01,2026-12-01/WTEQ::value,SNWD::value,PREC::value?fitToScreen=false",
+    "retrieved_on": "2026-12-14"
+  },
+  {
+    "station": "Lasal Mtn lower",
+    "rows": 5312,
+    "last": "2026-12-01 00:00:00",
+    "sha256": "cca24acac2b0ac67e273096b133e2f8c371eabc10d46c5878ea5da00db919d06",
+    "url": "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customMultiTimeSeriesGroupByStationReport/daily/start_of_period/1215:UT:SNTL%7Cid=%22%22%7Cname/2012-01-01,2026-12-01/WTEQ::value,SNWD::value,PREC::value?fitToScreen=false",
+    "retrieved_on": "2026-12-14"
+  },
+  {
+    "station": "Columbine Pass",
+    "rows": 5449,
+    "last": "2026-12-01 00:00:00",
+    "sha256": "def8c27229a27ae533b05ed55a05f2d9ac6e218d98e78ee41120f3cf517d5336",
+    "url": "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customMultiTimeSeriesGroupByStationReport/daily/start_of_period/409:CO:SNTL%7Cid=%22%22%7Cname/2012-01-01,2026-12-01/WTEQ::value,SNWD::value,PREC::value?fitToScreen=false",
+    "retrieved_on": "2026-12-14"
+  },
+  {
+    "station": "Lone Cone",
+    "rows": 5449,
+    "last": "2026-12-01 00:00:00",
+    "sha256": "423e1fbc904f774b818012c6695832469dcddb93fdbf928c27beaefdaeb88ef0",
+    "url": "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customMultiTimeSeriesGroupByStationReport/daily/start_of_period/589:CO:SNTL%7Cid=%22%22%7Cname/2012-01-01,2026-12-01/WTEQ::value,SNWD::value,PREC::value?fitToScreen=false",
+    "retrieved_on": "2026-12-14"
+  },
+  {
+    "station": "East Willow Creek",
+    "rows": 5449,
+    "last": "2026-12-01 00:00:00",
+    "sha256": "d38f21eb0a8490428b7a524ac3213aa735d0d6424b29d695e256bccf1652e92a",
+    "url": "https://wcc.sc.egov.usda.gov/reportGenerator/view_csv/customMultiTimeSeriesGroupByStationReport/daily/start_of_period/461:UT:SNTL%7Cid=%22%22%7Cname/2012-01-01,2026-12-01/WTEQ::value,SNWD::value,PREC::value?fitToScreen=false",
+    "retrieved_on": "2026-12-14"
+  }
+]

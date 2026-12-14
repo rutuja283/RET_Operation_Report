@@ -6,7 +6,7 @@ bsts_warm.py) are locked to December-February SWE and April-August
 precipitation. This script makes a working copy of the package, changes only
 the evaluation window to the report month, extends the frozen inputs through
 that month, and then runs the copy's own entry scripts. The original package
-is never modified.
+is never modified. Untreated November/December history ends in 2024.
 
 Everything else is the package's code as delivered: models/ (feature builders
 and Gibbs samplers) is copied byte for byte, and the fits, seeds, CV grids and
@@ -19,7 +19,8 @@ Edits, all forced by the single-month window:
 
   * Month lists and the expected-date checks become the report month.
   * A season is the report month of one calendar year, so that October 2026 is
-    season 2026 and the history is the Octobers of 2013-2025. (The package
+    season 2026 and the history is the Octobers of 2013-2025. For November and December,
+    2025 is excluded because WETA began operating on 15 November 2025. (The package
     labels by water year, which would make October 2025 the "2026" season.)
   * The SWE uncertainty summary uses the days of the month instead of 90 days.
   * The two lagged-precipitation features have no prior day inside the water
@@ -118,6 +119,13 @@ def build_code(pkg, dest, month, n_days, convention):
             assert text.count(old) == 1, f"{name}: expected exactly one match for {old!r}"
             new = new.replace("{M}", str(month)).replace("{N}", str(n_days))
             text = text.replace(old, new.replace("{CONV_TEXT}", conv_text).replace("{CONV}", conv))
+        # November 2025 includes WETA operation and cannot be an untreated season.
+        if month >= 11:
+            if name == "analysis.py":
+                text = text.replace("POOL=list(range(2013,2026))", "POOL=list(range(2013,2025))")
+            else:
+                text = text.replace("between(2013,2025)", "between(2013,2024)")
+                text = text.replace("set(range(2013,2026))", "set(range(2013,2025))")
         (dest / name).write_text(text)
         diff += difflib.unified_diff(original.splitlines(True), text.splitlines(True),
                                      f"package/{name}", f"single_month/{name}")
@@ -153,9 +161,9 @@ def build_data(pkg, dest, daily_csv, month, year, convention):
     # Cold BSTS input: frozen daily table, then the report month from the download.
     frozen = pd.read_csv(pkg / "data/station_daily.csv", parse_dates=["date"])
     frozen = frozen[frozen.date < start]
-    assert frozen.date.max() == start - pd.Timedelta(days=1)
     rename = {"temp": "temp_avg", "tmax": "temp_max", "tmin": "temp_min"}
-    new = wide.loc[start:after]
+    new = wide.loc[frozen.date.max() + pd.Timedelta(days=1):after]
+    assert new.index[0] <= start
     add = pd.DataFrame({"date": new.index[:-1]})
     for col in frozen.columns[1:]:
         sid, var = col.split("_", 1)
