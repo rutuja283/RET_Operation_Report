@@ -81,10 +81,7 @@
 }
 
 \definecolor{greenhighlight}{RGB}{232, 245, 225}
-\definecolor{tableborder}{RGB}{153, 176, 216}
-\definecolor{resultheader}{RGB}{68, 114, 196}
-\definecolor{ridgerow}{RGB}{217, 230, 243}
-\definecolor{bstsrow}{RGB}{226, 239, 218}
+\definecolor{tableborder}{RGB}{0, 0, 0}
 \definecolor{headerbg}{RGB}{230, 230, 230}
 
 \begin{document}
@@ -315,7 +312,7 @@ The following observations are made for November 2026.
   November models. An SD adaptation uses measured target and control snow depth, with
   nonnegative depth predictions and uncertainty recalculated from historical SD errors.
   Both SD models give positive departures at Upper and negative departures at Lower;
-  all SD intervals also include zero. SWE and SD estimates and uncertainty intervals
+  all SD intervals also include zero. SWE and SD estimates
   are reported in Table~\ref{tab:snow_models}.
   \item \textbf{Regional context.} Columbine Pass, Lone Cone, and East Willow Creek were all
   wetter than their historical November means. Arches NP HQS also had an above-average
@@ -339,52 +336,41 @@ Positive enhancement values mean observed snow exceeded the model prediction.
 \begin{table}[h!]
   \centering
   \small
-  \setlength{\tabcolsep}{4pt}
+  \setlength{\tabcolsep}{5pt}
   \renewcommand{\arraystretch}{1.25}
-  \arrayrulecolor{tableborder}
+  \arrayrulecolor{black}
   \setlength{\arrayrulewidth}{0.8pt}
-  \begin{tabularx}{\textwidth}{|l|l|r|r|>{\centering\arraybackslash}X|r|r|}
+  \begin{tabularx}{\textwidth}{|l|>{\raggedright\arraybackslash}X|r|r|r|r|}
   \hline
-  \rowcolor{resultheader}
-  \color{white}\textbf{Method} & \color{white}\textbf{Variable} &
-  \makecell{\color{white}\textbf{Actual}\\\color{white}\textbf{(in)}} &
-  \makecell{\color{white}\textbf{Predicted}\\\color{white}\textbf{(in)}} &
-  \makecell{\color{white}\textbf{Enhancement}\\\color{white}\textbf{(in; 95\% interval)}} &
-  \makecell{\color{white}\textbf{Error SD}\\\color{white}\textbf{(in)}} &
-  \color{white}\textbf{P(>0)} \\
+  \textbf{Method} & \textbf{Variable} &
+  \makecell{\textbf{Actual}\\\textbf{(in)}} &
+  \makecell{\textbf{Predicted}\\\textbf{(in)}} &
+  \makecell{\textbf{Enhancement}\\\textbf{(in)}} & \textbf{P(>0)} \\
   \hline
-  \rowcolor{headerbg}
-  \multicolumn{7}{|l|}{\textbf{La Sal Upper} (control: Buckboard Flat)} \\
+  \multicolumn{6}{|l|}{\textbf{La Sal Upper} (control: Buckboard Flat)} \\
   \hline
-  \rowcolor{ridgerow}
-  Ridge & SWE & 1.577 & 0.942 & \makecell{\textbf{+0.635}\\(-1.14 to +2.41)} & 0.907 & \textbf{75.8\%} \\
+  Ridge & SWE & 1.577 & 0.942 & +0.635 & 75.8\% \\
   \hline
-  Ridge & Snow Depth & 6.667 & 3.608 & \makecell{\textbf{+3.059}\\(-3.75 to +9.87)} & 3.474 & \textbf{81.1\%} \\
+  Ridge & Snow Depth & 6.667 & 3.608 & +3.059 & 81.1\% \\
   \hline
-  \rowcolor{bstsrow}
-  BSTS & SWE & 1.577 & 0.920 & \makecell{\textbf{+0.656}\\(-1.13 to +2.44)} & 0.911 & \textbf{76.4\%} \\
+  BSTS & SWE & 1.577 & 0.920 & +0.656 & 76.4\% \\
   \hline
-  BSTS & Snow Depth & 6.667 & 3.194 & \makecell{\textbf{+3.472}\\(-3.53 to +10.47)} & 3.571 & \textbf{83.5\%} \\
+  BSTS & Snow Depth & 6.667 & 3.194 & +3.472 & 83.5\% \\
   \hline
-  \rowcolor{headerbg}
-  \multicolumn{7}{|l|}{\textbf{La Sal Lower} (control: Camp Jackson)} \\
+  \multicolumn{6}{|l|}{\textbf{La Sal Lower} (control: Camp Jackson)} \\
   \hline
-  \rowcolor{ridgerow}
-  Ridge & SWE & 0.320 & 0.464 & \makecell{\textbf{-0.144}\\(-0.83 to +0.54)} & 0.351 & \textbf{34.0\%} \\
+  Ridge & SWE & 0.320 & 0.464 & -0.144 & 34.0\% \\
   \hline
-  Ridge & Snow Depth & 1.867 & 2.058 & \makecell{\textbf{-0.191}\\(-3.45 to +3.07)} & 1.664 & \textbf{45.4\%} \\
+  Ridge & Snow Depth & 1.867 & 2.058 & -0.191 & 45.4\% \\
   \hline
-  \rowcolor{bstsrow}
-  BSTS & SWE & 0.320 & 0.760 & \makecell{\textbf{-0.440}\\(-1.32 to +0.44)} & 0.450 & \textbf{16.4\%} \\
+  BSTS & SWE & 0.320 & 0.760 & -0.440 & 16.4\% \\
   \hline
-  BSTS & Snow Depth & 1.867 & 1.892 & \makecell{\textbf{-0.025}\\(-4.20 to +4.15)} & 2.131 & \textbf{49.5\%} \\
+  BSTS & Snow Depth & 1.867 & 1.892 & -0.025 & 49.5\% \\
   \hline
   \end{tabularx}
   \caption{November 2026 Ridge and BSTS results. Actual and predicted values are monthly
-  means; enhancement is actual minus predicted. Parentheses beneath each enhancement show
-  its 95\% uncertainty interval. Error SD is the standard deviation of historical prediction
-  errors, not a daily-sample standard error. P(>0) is the normal-reference probability of a
-  positive departure, not a Bayesian posterior probability or evidence of a causal effect.}
+  means; enhancement is actual minus predicted. P(>0) is the normal-reference probability
+  of a positive departure, not a Bayesian posterior probability or evidence of a causal effect.}
   \label{tab:snow_models}
 \end{table}
 
@@ -392,11 +378,9 @@ SD adapts the supplied SWE models to measured depth, retaining the Ridge predict
 BSTS sampler and prior settings. SD predictions are bounded below by zero in both the
 report month and historical validation; SWE fits are unchanged.
 
-For each model, site, and variable, Error SD is calculated from twelve leave-one-year-out
-November errors (2013--2024). The interval is enhancement $\pm 1.96\,\mathrm{SD}_{\mathrm{error}}$;
-$P(>0)=\Phi(\mathrm{enhancement}/\mathrm{SD}_{\mathrm{error}})$ uses the standard normal
-cumulative distribution. November 2025 and 2026 are excluded from training. All eight
-intervals include zero, so the estimates do not establish enhancement or suppression.
+The probability calculation uses historical prediction errors from twelve leave-one-year-out
+Novembers (2013--2024). November 2025 and 2026 are excluded from training. The estimates
+remain uncertain and do not establish enhancement or suppression.
 
 \clearpage
 
