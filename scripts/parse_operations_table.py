@@ -549,9 +549,7 @@ def generate_operations_table_latex(df, month, year):
     latex_lines.append("\\textbf{DATE(S)} & \\textbf{WETA (ON/OFF)} \\\\")
     latex_lines.append("\\hline")
     latex_lines.append("\\endhead")
-    latex_lines.append("\\hline")
     latex_lines.append("\\endfoot")
-    latex_lines.append("\\hline")
     latex_lines.append("\\endlastfoot")
     
     for row in table_rows:
